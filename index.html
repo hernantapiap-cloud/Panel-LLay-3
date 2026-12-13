@@ -6,10 +6,9 @@
 <title>Panel Administrador Municipal — Llay-Llay</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231B4332%27/%3E%3Ctext x=%2716%27 y=%2721%27 font-family=%27Arial,sans-serif%27 font-size=%2713%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3ELL%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://apis.google.com/js/api.js"></script>
-<script src="https://accounts.google.com/gsi/client"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script async src="https://accounts.google.com/gsi/client" onload="window.gdriveInit&&gdriveInit()"></script>
 <style>
 :root{--pri:#1B4332;--pri-l:#2D6A4F;--pri-s:#2D6A4F;--acc:#D4A373;--acc-l:#FAEDCD;--bg:#F6F5F1;--card:#FFF;--tx:#101828;--txl:#5D6676;--ok:#40916C;--warn:#DDA15E;--err:#BC4749;--info:#3A86A8;--brd:#E4E2DA}
 body.dark{--pri:#52B788;--pri-l:#74C69D;--pri-s:#95D5B2;--acc:#D4A373;--acc-l:#3D3524;--bg:#1A1F1C;--card:#252B27;--tx:#E8EDE9;--txl:#95A5A0;--ok:#52B788;--warn:#E9B872;--err:#D66A6D;--info:#6BB8D1;--brd:#3D4540}
@@ -357,7 +356,7 @@ body.dark .alert-banner{background:rgba(249,112,102,.12);color:#F97066;border-co
     <div class="sb-hd"><div class="logo" aria-hidden="true">LL</div><div><div class="ttl">Llay-Llay</div><div class="role">Administración Municipal</div></div></div>
     <nav class="sb-nav" id="nav"></nav>
     <div class="sb-ft">
-      Panel v26 · Normativa: DS 661/2024<br>Municipalidad de Llay-Llay © 2026
+      Panel v27 · Normativa: DS 661/2024<br>Municipalidad de Llay-Llay © 2026
     </div>
   </aside>
   <div class="mn">
@@ -371,7 +370,7 @@ body.dark .alert-banner{background:rgba(249,112,102,.12);color:#F97066;border-co
           <div class="um" id="userMenu" role="menu">
             <div class="um-sec">Datos</div>
             <button class="um-it" role="menuitem" id="gdriveBtn" onclick="closeUserMenu();gdriveConnect()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span id="gdriveLbl">Conectar Google Drive</span></button>
-            <button class="um-it" role="menuitem" id="gdriveSyncBtn" onclick="closeUserMenu();gdriveSyncNow()" style="display:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/></svg><span>Sincronizar ahora</span></button>
+            <button class="um-it" role="menuitem" id="gdriveSyncBtn" onclick="closeUserMenu();gdriveSyncNow(true)" style="display:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/></svg><span>Sincronizar ahora</span></button>
             <button class="um-it" role="menuitem" onclick="closeUserMenu();exportData()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Exportar respaldo</span></button>
             <button class="um-it" role="menuitem" onclick="closeUserMenu();document.getElementById('importFileInput').click()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg><span>Importar respaldo</span></button>
             <input type="file" id="importFileInput" accept=".json" style="display:none" onchange="importData(this)">
@@ -442,7 +441,7 @@ notas:"Proceso complejo. Requiere coordinación con MINSAL, Serv. Salud Aconcagu
 };
 
 // ══════ STATE ══════
-var APP_VERSION="2026.12.08.v26";
+var APP_VERSION="2026.12.13.v27";
 var D;
 function loadData(){
   try{
@@ -2699,169 +2698,211 @@ function generarReporte(){
 }
 
 
-// ══════ GOOGLE DRIVE SYNC ══════
-// IMPORTANTE: Reemplaza estos valores con tus credenciales de Google Cloud Console
+// ══════ GOOGLE DRIVE SYNC (v27) ══════
+// Conexión directa con la API de Drive usando solo Google Identity Services.
+// Ya no se carga api.js ni el documento de descubrimiento de Drive (eran la mayor parte de la espera).
 var GAPI_CLIENT_ID="630541552557-6moik1jr88p1e41ibf2a8bljijolhhen.apps.googleusercontent.com";
-var GAPI_API_KEY="AIzaSyDcE-Pc-NJ0XndBBwu9prfWV8rX5mR2Hi8";
 var GAPI_SCOPES="https://www.googleapis.com/auth/drive.file";
-var GAPI_DISCOVERY="https://www.googleapis.com/discovery/v1/apis/drive/v3/rest";
+var DRIVE_API="https://www.googleapis.com/drive/v3/files";
+var DRIVE_UP="https://www.googleapis.com/upload/drive/v3/files";
 var DRIVE_FILENAME="panel_llayllay_data.json";
 var DRIVE_FOLDER_NAME="Panel_AdminMunicipal_LlayLlay";
+var DRIVE_TIMEOUT=20000;
 
-var gdState={ready:false,authed:false,folderId:null,fileId:null,lastSync:null,tokenClient:null,syncing:false,autoSyncInterval:null};
+var gdState={ready:false,authed:false,token:null,expires:0,folderId:null,fileId:null,version:null,lastSync:0,tokenClient:null,syncing:false,autoSyncInterval:null};
 
-function gdriveLog(msg){var s=document.getElementById("gdriveStatus");if(s){s.textContent=msg;s.style.display="block"}console.log("[Drive]",msg)}
+function gdHora(){return new Date().toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit"})}
+// Estado visible en la cabecera. Si requiere acción, el texto es clicable y además se avisa con un mensaje (en el celular la cabecera no lo muestra)
+function gdriveLog(msg,accion){
+  var s=document.getElementById("gdriveStatus");
+  if(s){s.textContent=msg;s.style.display="block";s.style.cursor=accion?"pointer":"default";s.style.color=accion?"var(--err)":"";s.onclick=accion?function(){gdriveConnect()}:null;s.title=accion?"Haz clic para conectar con Google Drive":"Estado de sincronización con Google Drive"}
+  if(accion)toast(msg);
+  console.log("[Drive]",msg);
+}
+function gdQs(o){return Object.keys(o).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(o[k])}).join("&")}
+function gdSavedToken(){try{var t=JSON.parse(localStorage.getItem("gdrive_token")||"null");if(t&&t.access_token&&t.expires>Date.now()+60000)return t}catch(e){}return null}
 
+// Llamada a Drive con tiempo máximo de espera y errores legibles
+function gdFetch(url,opt,ms){
+  opt=opt||{};
+  if(!gdState.token||(gdState.expires&&Date.now()>gdState.expires))return Promise.reject({status:401,message:"La sesión con Google venció"});
+  var ctl=window.AbortController?new AbortController():null;
+  var timer=ctl?setTimeout(function(){ctl.abort()},ms||DRIVE_TIMEOUT):null;
+  var h={Authorization:"Bearer "+gdState.token};if(opt.type)h["Content-Type"]=opt.type;
+  return fetch(url,{method:opt.method||"GET",headers:h,body:opt.body,signal:ctl?ctl.signal:undefined}).then(function(r){
+    clearTimeout(timer);
+    if(!r.ok)return r.text().then(function(tx){var m;try{m=JSON.parse(tx).error.message}catch(e){m=(tx||"").slice(0,140)}throw{status:r.status,message:m||("error "+r.status)}});
+    return opt.raw?r.text():r.json();
+  },function(e){
+    clearTimeout(timer);
+    throw{status:0,message:e&&e.name==="AbortError"?"Google Drive no respondió en "+Math.round((ms||DRIVE_TIMEOUT)/1000)+" segundos. Revisa la conexión a internet y vuelve a intentar.":"No hay conexión con Google Drive. Revisa internet."};
+  });
+}
+
+// Se ejecuta apenas carga la librería de Google (sin esperas fijas)
 function gdriveInit(){
-  if(GAPI_CLIENT_ID.indexOf("TU_CLIENT_ID")===0){gdriveLog("Configurar credenciales");return}
-  try{
-    gapi.load("client",function(){
-      gapi.client.init({apiKey:GAPI_API_KEY,discoveryDocs:[GAPI_DISCOVERY]}).then(function(){
-        gdState.tokenClient=google.accounts.oauth2.initTokenClient({client_id:GAPI_CLIENT_ID,scope:GAPI_SCOPES,callback:gdriveOnAuth});
-        gdState.ready=true;gdriveLog("Drive listo — haz clic para conectar");
-        // Auto-connect if previously authed
-        var saved=localStorage.getItem("gdrive_token");
-        if(saved){try{var t=JSON.parse(saved);if(t.expires>Date.now()){gapi.client.setToken(t);gdState.authed=true;gdriveAfterAuth()}}catch(e){}}
-      });
-    });
-  }catch(e){gdriveLog("Error inicializando: "+e.message)}
+  if(gdState.ready)return true;
+  if(!(window.google&&google.accounts&&google.accounts.oauth2))return false;
+  gdState.tokenClient=google.accounts.oauth2.initTokenClient({client_id:GAPI_CLIENT_ID,scope:GAPI_SCOPES,callback:gdriveOnAuth,error_callback:gdriveOnAuthError});
+  gdState.ready=true;return true;
 }
 
 function gdriveConnect(){
-  if(!gdState.ready){gdriveLog("Aún no listo, espera un momento...");setTimeout(gdriveInit,500);return}
-  if(gdState.authed){if(confirm("¿Desconectar Google Drive? Los datos locales se mantienen."))gdriveDisconnect();return}
+  if(gdState.authed){if(confirm("¿Desconectar Google Drive? Los datos de este navegador se mantienen."))gdriveDisconnect();return}
+  var t=gdSavedToken();if(t){gdriveUseToken(t);return}
+  if(!gdriveInit()){gdriveLog("Cargando el servicio de Google… vuelve a hacer clic en unos segundos",true);return}
+  gdriveLog("Esperando autorización en la ventana de Google…");
   gdState.tokenClient.requestAccessToken({prompt:""});
 }
 
-function gdriveDisconnect(){
-  gdState.authed=false;gdState.fileId=null;gdState.folderId=null;
-  localStorage.removeItem("gdrive_token");
-  if(gdState.autoSyncInterval){clearInterval(gdState.autoSyncInterval);gdState.autoSyncInterval=null}
-  document.getElementById("gdriveLbl").textContent="Conectar Google Drive";
-  document.getElementById("gdriveSyncBtn").style.display="none";
-  gdriveLog("Desconectado");toast("Drive desconectado");
+function gdriveOnAuthError(err){
+  var t=err&&err.type;
+  gdriveLog(t==="popup_failed_to_open"?"El navegador bloqueó la ventana de Google: permite ventanas emergentes para este sitio y vuelve a conectar":t==="popup_closed"?"Se cerró la ventana de Google sin autorizar. Haz clic para conectar":"No se pudo autorizar con Google ("+(t||"error")+")",true);
 }
 
 function gdriveOnAuth(resp){
-  if(resp.error){gdriveLog("Error auth: "+resp.error);return}
-  gdState.authed=true;
-  // Save token with expiry
-  var token=gapi.client.getToken();
-  if(token){localStorage.setItem("gdrive_token",JSON.stringify({access_token:token.access_token,expires:Date.now()+3500000}))}
+  if(!resp||resp.error){gdriveLog("Google no autorizó el acceso ("+((resp&&resp.error)||"sin respuesta")+")",true);return}
+  // Con la pantalla de permisos detallada se puede desmarcar el acceso a Drive: sin él nada funciona
+  try{if(google.accounts.oauth2.hasGrantedAllScopes&&!google.accounts.oauth2.hasGrantedAllScopes(resp,GAPI_SCOPES)){gdriveLog("Falta marcar el permiso de Google Drive en la ventana de Google. Haz clic para intentar de nuevo",true);return}}catch(e){}
+  var t={access_token:resp.access_token,expires:Date.now()+((parseInt(resp.expires_in,10)||3600)-60)*1000};
+  try{localStorage.setItem("gdrive_token",JSON.stringify(t))}catch(e){}
+  gdriveUseToken(t);
+}
+
+function gdriveUseToken(t){
+  gdState.token=t.access_token;gdState.expires=t.expires;gdState.authed=true;
   gdriveAfterAuth();
 }
 
+function gdriveDisconnect(){
+  gdState.authed=false;gdState.token=null;gdState.fileId=null;gdState.folderId=null;gdState.version=null;
+  try{localStorage.removeItem("gdrive_token")}catch(e){}
+  if(gdState.autoSyncInterval){clearInterval(gdState.autoSyncInterval);gdState.autoSyncInterval=null}
+  gdriveSetMenu(false);
+  gdriveLog("Drive desconectado");toast("Drive desconectado");
+}
+
+function gdriveSetMenu(on){
+  var l=document.getElementById("gdriveLbl");if(l)l.textContent=on?"Desconectar Google Drive":"Conectar Google Drive";
+  var sb=document.getElementById("gdriveSyncBtn");if(sb)sb.style.display=on?"flex":"none";
+}
+
 function gdriveAfterAuth(){
-  document.getElementById("gdriveLbl").textContent="Desconectar Google Drive";
-  document.getElementById("gdriveSyncBtn").style.display="flex";
-  gdriveLog("Buscando datos en Drive...");
-  gdriveFindLatestFile().then(function(found){
-    if(found)return found;
-    return gdriveFindOrCreateFolder().then(function(){return gdriveFindOrCreateFile()});
-  }).then(function(){
-    gdriveLog("Listo. Sincronizando...");
-    return gdriveSyncNow();
-  }).then(function(){
-    // Auto-sync every 60 seconds
+  gdriveSetMenu(true);
+  gdriveLog("Conectando con Drive…");
+  var t0=Date.now();
+  var p=gdState.fileId?Promise.resolve(gdState.fileId):gdriveFindLatestFile().then(function(id){return id||gdriveCreateFile()});
+  p.then(function(){return gdriveSyncNow(true)}).then(function(){
+    if(gdState.authed)console.log("[Drive] conexión completa en "+((Date.now()-t0)/1000).toFixed(1)+" s");
     if(gdState.autoSyncInterval)clearInterval(gdState.autoSyncInterval);
-    gdState.autoSyncInterval=setInterval(function(){if(gdState.authed&&!gdState.syncing)gdriveSyncNow()},60000);
+    // Cada minuto solo se consulta si el archivo cambió (unos pocos bytes); se descarga únicamente si hubo cambios
+    gdState.autoSyncInterval=setInterval(function(){if(gdState.authed&&!gdState.syncing&&!document.hidden)gdriveSyncNow(false)},60000);
   }).catch(gdriveFail);
 }
+
 // Si hay varias copias del archivo de datos, usa siempre la modificada más recientemente
 function gdriveFindLatestFile(){
-  return gapi.client.drive.files.list({q:"name='"+DRIVE_FILENAME+"' and trashed=false",orderBy:"modifiedTime desc",pageSize:10,fields:"files(id,name,modifiedTime,parents)"}).then(function(r){
-    var f=(r.result.files||[])[0];if(!f)return null;
+  return gdFetch(DRIVE_API+"?"+gdQs({q:"name='"+DRIVE_FILENAME+"' and trashed=false",orderBy:"modifiedTime desc",pageSize:10,spaces:"drive",fields:"files(id,modifiedTime,version,parents)"})).then(function(r){
+    var fs=r.files||[],f=fs[0];if(!f)return null;
     gdState.fileId=f.id;gdState.folderId=(f.parents||[])[0]||null;
-    if((r.result.files||[]).length>1)console.log("[Drive] "+r.result.files.length+" copias de "+DRIVE_FILENAME+"; se usa la más reciente ("+f.modifiedTime+")");
+    if(fs.length>1)console.log("[Drive] "+fs.length+" copias de "+DRIVE_FILENAME+"; se usa la más reciente ("+f.modifiedTime+")");
     return f.id;
   });
 }
-function gdriveErrMsg(e){var r=e&&e.result&&e.result.error;return(r&&(r.message||r.status))||(e&&e.message)||"error desconocido"}
-function gdriveFail(e){
-  gdState.syncing=false;var code=e&&(e.status||(e.result&&e.result.error&&e.result.error.code));
-  if(code===401||code===403&&/auth|credential|token/i.test(gdriveErrMsg(e))){
-    gdState.authed=false;try{localStorage.removeItem("gdrive_token")}catch(x){}
-    var l=document.getElementById("gdriveLbl");if(l)l.textContent="Conectar Google Drive";var sb=document.getElementById("gdriveSyncBtn");if(sb)sb.style.display="none";
-    if(gdState.autoSyncInterval){clearInterval(gdState.autoSyncInterval);gdState.autoSyncInterval=null}
-    gdriveLog("Sesión de Drive vencida: vuelve a conectar");return;
-  }
-  gdriveLog("Drive: "+gdriveErrMsg(e));
+
+function gdriveCreateFile(){
+  gdriveLog("Creando el archivo de datos en Drive…");
+  return gdFetch(DRIVE_API+"?"+gdQs({q:"name='"+DRIVE_FOLDER_NAME+"' and mimeType='application/vnd.google-apps.folder' and trashed=false",fields:"files(id)"})).then(function(r){
+    if(r.files&&r.files.length)return r.files[0].id;
+    return gdFetch(DRIVE_API+"?fields=id",{method:"POST",type:"application/json",body:JSON.stringify({name:DRIVE_FOLDER_NAME,mimeType:"application/vnd.google-apps.folder"})}).then(function(f){return f.id});
+  }).then(function(folderId){
+    gdState.folderId=folderId;
+    var b="-------314159265358979323846";
+    var body="--"+b+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify({name:DRIVE_FILENAME,parents:[folderId],mimeType:"application/json"})+"\r\n--"+b+"\r\nContent-Type: application/json\r\n\r\n"+gdPayload()+"\r\n--"+b+"--";
+    return gdFetch(DRIVE_UP+"?uploadType=multipart&fields=id,version",{method:"POST",type:"multipart/related; boundary="+b,body:body},30000);
+  }).then(function(f){gdState.fileId=f.id;gdState.version=f.version;D._driveFile=f.id;try{localStorage.setItem("mll_data",JSON.stringify(D))}catch(e){}return f.id});
 }
 
-function gdriveFindOrCreateFolder(){
-  return gapi.client.drive.files.list({q:"name='"+DRIVE_FOLDER_NAME+"' and mimeType='application/vnd.google-apps.folder' and trashed=false",fields:"files(id,name)"}).then(function(r){
-    if(r.result.files.length>0){gdState.folderId=r.result.files[0].id;return gdState.folderId}
-    return gapi.client.drive.files.create({resource:{name:DRIVE_FOLDER_NAME,mimeType:"application/vnd.google-apps.folder"},fields:"id"}).then(function(r2){gdState.folderId=r2.result.id;return gdState.folderId});
-  });
-}
+// La fecha que se guarda en Drive es la de la última modificación de los datos, no la de subida
+function gdPayload(){return JSON.stringify({data:D,version:APP_VERSION,updatedAt:new Date(D._lastModified||Date.now()).toISOString()})}
 
-function gdriveFindOrCreateFile(){
-  return gapi.client.drive.files.list({q:"name='"+DRIVE_FILENAME+"' and '"+gdState.folderId+"' in parents and trashed=false",fields:"files(id,name,modifiedTime)"}).then(function(r){
-    if(r.result.files.length>0){gdState.fileId=r.result.files[0].id;return gdState.fileId}
-    // Create empty file
-    var metadata={name:DRIVE_FILENAME,parents:[gdState.folderId],mimeType:"application/json"};
-    var boundary="-------314159265358979323846";
-    var body="--"+boundary+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify(metadata)+"\r\n--"+boundary+"\r\nContent-Type: application/json\r\n\r\n"+JSON.stringify({data:D,version:APP_VERSION,updatedAt:new Date().toISOString()})+"\r\n--"+boundary+"--";
-    return gapi.client.request({path:"/upload/drive/v3/files",method:"POST",params:{uploadType:"multipart",fields:"id"},headers:{"Content-Type":"multipart/related; boundary="+boundary},body:body}).then(function(r2){gdState.fileId=r2.result.id;return gdState.fileId});
-  });
-}
-
-function gdriveSyncNow(){
+function gdriveSyncNow(full){
   if(!gdState.authed||!gdState.fileId||gdState.syncing)return Promise.resolve();
   gdState.syncing=true;
-  gdriveLog("Sincronizando...");
-  // Download remote, compare timestamps, merge or push
-  return gapi.client.drive.files.get({fileId:gdState.fileId,alt:"media"}).then(function(r){
-    var remote;try{remote=typeof r.result==="string"?JSON.parse(r.result):r.result}catch(e){remote=null}
-    var localTime=D._lastModified||0;
-    var hasRemote=!!(remote&&remote.data&&Array.isArray(remote.data.units));
-    var remoteTime=hasRemote&&remote.updatedAt?new Date(remote.updatedAt).getTime():0;
-    // Primera vez que este navegador se conecta a este archivo: no pisar los datos de Drive sin preguntar
-    var first=hasRemote&&D._driveFile!==gdState.fileId;
-    var pull=hasRemote&&(remoteTime>localTime+2000||(first&&confirm("En Google Drive hay datos del panel guardados el "+new Date(remoteTime).toLocaleString("es-CL")+".\n\nAceptar: usar los datos de Drive en este navegador (recomendado).\nCancelar: reemplazar los datos de Drive por los de este navegador.")));
-    if(pull){
-      // Remote is newer: pull
-      D=remote.data;D._lastModified=remoteTime;D._driveFile=gdState.fileId;ensureShape(D);
-      try{localStorage.setItem("mll_data",JSON.stringify(D))}catch(e){storageFail()}
-      buildNav();render();
-      gdriveLog("Datos descargados de Drive "+new Date().toLocaleTimeString("es-CL"));
-    }else if(localTime>remoteTime||first||!hasRemote){
-      // Local is newer: push
-      D._driveFile=gdState.fileId;
-      return gdriveUpload();
-    }else{
-      gdriveLog("Sincronizado "+new Date().toLocaleTimeString("es-CL"));
+  if(full)gdriveLog("Sincronizando…");
+  return gdFetch(DRIVE_API+"/"+gdState.fileId+"?fields=version,modifiedTime,trashed").then(function(meta){
+    if(meta.trashed)throw{status:404,message:"El archivo de datos está en la papelera de Drive"};
+    var localDirty=(D._lastModified||0)>gdState.lastSync;
+    // Nada cambió en Drive desde la última sincronización: no se descarga
+    if(!full&&gdState.version&&String(meta.version)===String(gdState.version)){
+      if(localDirty)return gdriveUpload();
+      gdState.syncing=false;gdState.lastSync=Date.now();return;
     }
-    gdState.syncing=false;gdState.lastSync=Date.now();
+    return gdFetch(DRIVE_API+"/"+gdState.fileId+"?alt=media",{raw:true},30000).then(function(txt){
+      var remote;try{remote=JSON.parse(txt)}catch(e){remote=null}
+      var localTime=D._lastModified||0;
+      var hasRemote=!!(remote&&remote.data&&Array.isArray(remote.data.units));
+      var remoteTime=hasRemote&&remote.updatedAt?new Date(remote.updatedAt).getTime():0;
+      // Primera vez que este navegador se conecta a este archivo: no pisar los datos de Drive sin preguntar
+      var first=hasRemote&&D._driveFile!==gdState.fileId;
+      var pull=hasRemote&&(remoteTime>localTime+2000||(first&&remoteTime!==localTime&&confirm("En Google Drive hay datos del panel guardados el "+new Date(remoteTime).toLocaleString("es-CL")+".\n\nAceptar: usar los datos de Drive en este navegador (recomendado).\nCancelar: reemplazar los datos de Drive por los de este navegador.")));
+      if(pull){
+        D=remote.data;D._lastModified=remoteTime;D._driveFile=gdState.fileId;ensureShape(D);
+        try{localStorage.setItem("mll_data",JSON.stringify(D))}catch(e){storageFail()}
+        gdState.version=meta.version;gdState.syncing=false;gdState.lastSync=Date.now();
+        buildNav();render();
+        gdriveLog("Datos traídos de Drive · "+gdHora());if(full)toast("Datos actualizados desde Google Drive");
+        return;
+      }
+      if(localTime>remoteTime||first||!hasRemote){D._driveFile=gdState.fileId;return gdriveUpload()}
+      gdState.version=meta.version;gdState.syncing=false;gdState.lastSync=Date.now();
+      gdriveLog("Sincronizado · "+gdHora());if(full)toast("Google Drive conectado");
+    });
   }).catch(gdriveFail);
 }
 
 function gdriveUpload(){
-  var payload={data:D,version:APP_VERSION,updatedAt:new Date().toISOString()};
-  return gapi.client.request({path:"/upload/drive/v3/files/"+gdState.fileId,method:"PATCH",params:{uploadType:"media"},body:JSON.stringify(payload)}).then(function(){
-    gdriveLog("Sincronizado "+new Date().toLocaleTimeString("es-CL"));
-    gdState.syncing=false;gdState.lastSync=Date.now();
+  gdState.syncing=true;
+  var sent=D._lastModified||0;
+  return gdFetch(DRIVE_UP+"/"+gdState.fileId+"?uploadType=media&fields=version,modifiedTime",{method:"PATCH",type:"application/json",body:gdPayload()},30000).then(function(m){
+    gdState.version=m.version;gdState.syncing=false;gdState.lastSync=Math.max(sent,Date.now());
+    gdriveLog("Sincronizado · "+gdHora());
   }).catch(gdriveFail);
+}
+
+function gdriveFail(e){
+  gdState.syncing=false;
+  var code=e&&e.status,msg=(e&&e.message)||"error desconocido";
+  if(code===401||(code===403&&/insufficient|scope|permission|credential|auth/i.test(msg))){
+    gdState.authed=false;gdState.token=null;try{localStorage.removeItem("gdrive_token")}catch(x){}
+    if(gdState.autoSyncInterval){clearInterval(gdState.autoSyncInterval);gdState.autoSyncInterval=null}
+    gdriveSetMenu(false);
+    gdriveLog("La sesión con Google Drive venció. Haz clic aquí para reconectar (tus cambios quedan guardados en este navegador)",true);return;
+  }
+  if(code===404){gdState.fileId=null;gdState.version=null;gdriveLog("No se encontró el archivo de datos en Drive. Haz clic para volver a conectar",true);gdState.authed=false;gdriveSetMenu(false);return}
+  gdriveLog("Drive: "+msg,true);
 }
 
 // Patch save() to mark modification and trigger sync
 var _originalSave=save;
 save=function(){
   try{D._lastModified=Date.now();localStorage.setItem("mll_data",JSON.stringify(D));localStorage.setItem("mll_version",APP_VERSION);var w=document.getElementById("lsWarn");if(w)w.style.display="none"}catch(e){storageFail()}
-  // Debounced sync
+  // Subida diferida: agrupa los cambios hechos en 3 segundos
   if(gdState.authed&&gdState.fileId){
     clearTimeout(window._syncTimer);
-    window._syncTimer=setTimeout(function tick(){if(!gdState.syncing){gdState.syncing=true;gdriveUpload()}else window._syncTimer=setTimeout(tick,2000)},3000);
+    window._syncTimer=setTimeout(function tick(){if(!gdState.syncing)gdriveUpload();else window._syncTimer=setTimeout(tick,2000)},3000);
   }
 };
 
 // ══════ INIT ══════
 document.addEventListener("DOMContentLoaded",function(){
-  loadData();loadDarkPref();setTimeout(gdriveInit,1500);
+  loadData();loadDarkPref();gdriveInit();
   try{localStorage.removeItem("mll_asst")}catch(e){}
   if(window.innerWidth<=768)document.getElementById("sidebar").classList.add("closed");
   document.getElementById("hDate").textContent=new Date().toLocaleDateString("es-CL",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
   buildNav();render();
+  // Si la autorización de Google sigue vigente, se reconecta sola y sin ventana emergente
+  var tk=gdSavedToken();if(tk)gdriveUseToken(tk);
 });
 </script>
 </body>
